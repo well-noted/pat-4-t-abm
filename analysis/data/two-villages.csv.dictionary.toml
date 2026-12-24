@@ -1,0 +1,21 @@
+# Data dictionary for two-villages.csv
+name = "two-villages.csv"
+what = "The two runs of \"Things to try\": the same village (seed 3) with PAT-4-T and with plain ATFT."
+source = "Two runs of the model, December 23, 2026; settings in step 5 of the Info, seed 3."
+made_by = "The strategy counts the model prints after each generation"
+license = "GPL-3.0-or-later, same as the model (Copyright 2026 Thomas Tuoti)."
+error = "Simulation output, not a measurement. The same seed and settings give the same numbers; the spread between seeds is the uncertainty."
+format = "CSV with one header row."
+
+[columns]
+"atft_version" = "What the ATFT households have: PAT-4-T (both preferences) or ATFT (none)"
+"generation" = "Generation; 0 is the start"
+"ATFT" = "Households playing ATFT"
+"ALLD" = "Households playing ALLD"
+"ALLC" = "Households playing ALLC"
+"GTFT" = "Households playing GTFT"
+"WSLS" = "Households playing WSLS"
+"TFTA" = "Households playing TFTA"
+"TOLERANT" = "Households playing TOLERANT"
+"CHEATER" = "Households playing CHEATER"
+"TFT" = "Households playing TFT"

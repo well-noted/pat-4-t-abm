@@ -1,0 +1,14 @@
+# Data dictionary for spread-runs.csv
+name = "spread-runs.csv"
+what = "One row per spread run: 10 of 100 households play one version, 90 the other, with no other strategy and no mutation."
+source = "Runs of this model, December 2026, made before its file and some of its settings got their present names; the rules are the same. The settings of each cell are in cells.csv, under the present names."
+made_by = "tools/pack_data.py, from the BehaviorSpace tables of the runs"
+license = "GPL-3.0-or-later, same as the model (Copyright 2026 Thomas Tuoti)."
+error = "Simulation output, not a measurement. The same seed and settings give the same numbers; the spread between seeds is the uncertainty."
+format = "CSV with one header row."
+
+[columns]
+"cell" = "The combination of settings (its row in cells.csv)"
+"seed" = "Random seed"
+"final_households" = "Households with the version at the end: 0, 100, or in between if undecided after 3,000 generations"
+"generations" = "Generations played"

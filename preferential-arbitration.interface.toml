@@ -1,0 +1,123 @@
+# Grouped interface layout for preferential-arbitration.nlogox
+format = 1
+default = "grouped"
+pins = [
+    "setup",
+    "go",
+    "step phase",
+    "follow next dispute",
+    "play many",
+    "round",
+    "trades",
+    "disputes",
+    "verdicts right",
+    "selected",
+    "its standing",
+    "its partner",
+    "its total payoff",
+    "generation",
+    "ATFT share",
+]
+
+[[group]]
+name = "Village"
+color = "lime"
+note = "Village: how many households, and how far each one trades"
+members = [
+    "n-households",
+    "reach",
+    "seed",
+    "games-to-play",
+]
+
+[[group]]
+name = "Strategies"
+color = "orange"
+note = "Strategies: PAT-4-T is ATFT with both preferences"
+members = [
+    "strategy",
+    "invader",
+    "invader-share",
+    "generosity",
+    "cheat-rate",
+]
+
+[[group]]
+name = "Preferences"
+color = "cyan"
+note = "Preferences: keeping partners, learning arbiters, the cost"
+members = [
+    "strikes-to-leave",
+    "learning-rate",
+    "preference-cost",
+]
+
+[[group]]
+name = "The trade"
+color = "yellow"
+note = "The trade: a favor's gain and cost, errors, game length"
+members = [
+    "benefit",
+    "cost",
+    "error-rate",
+    "next-round-chance",
+]
+
+[[group]]
+name = "Arbiters"
+color = "violet"
+note = "Arbiters: how often they are right, and who pays them"
+members = [
+    "arbiter-accuracy",
+    "accuracy-spread",
+    "good-arbiter-share",
+    "arbiter-fee",
+    "fee-payer",
+]
+
+[[group]]
+name = "Reputation"
+color = "pink"
+note = "Reputation: who knows how a household stands or judges"
+members = [
+    "standing-scope",
+    "arbiter-scores",
+    "gossip-reach",
+]
+
+[[group]]
+name = "Copying"
+color = "blue"
+note = "Copying: strategies that pay better spread"
+members = [
+    "evolve?",
+    "rivals-have-preferences?",
+    "start-mix",
+    "atft-version",
+    "starting-atft-share",
+    "selection-strength",
+    "mutation-rate",
+]
+
+[[group]]
+name = "Picture"
+color = "gray"
+note = "Picture: what the view draws; none of these changes a result"
+members = [
+    "show-trades",
+    "standing-view",
+    "pace",
+    "animate?",
+    "show-mistakes?",
+    "labels?",
+    "select",
+    "clear selection",
+]
+
+[[condition]]
+control = "gossip-reach"
+when = [{ control = "standing-scope", is = ["per pair"] }]
+
+[[condition]]
+control = "starting-atft-share"
+when = [{ control = "start-mix", is = ["ATFT share, the rest even"] }]

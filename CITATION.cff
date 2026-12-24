@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this model, please cite it as below."
+type: software
+title: "Preferential Arbitration Tit for Tat (PAT-4-T)"
+version: "1.0.0"
+authors:
+  - family-names: "Tuoti"
+    given-names: "Thomas"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/well-noted/pat-4-t-abm"
+keywords:
+  - "cooperation"
+  - "reciprocity"
+  - "arbitration"
+  - "agent-based model"
+  - "NetLogo"
+abstract: "Households trade favors, call arbiters over refusals, and may prefer partners and arbiters."

@@ -1,0 +1,15 @@
+# Data dictionary for snapshot-runs.csv
+name = "snapshot-runs.csv"
+what = "One row per snapshot run: 30 households, 2 of them playing the invader, 1,000 games without copying. Counted in the total number of runs; the Info quotes no figure from them."
+source = "Runs of this model, December 2026, made before its file and some of its settings got their present names; the rules are the same. The settings of each cell are in cells.csv, under the present names."
+made_by = "tools/pack_data.py, from the BehaviorSpace tables of the runs"
+license = "GPL-3.0-or-later, same as the model (Copyright 2026 Thomas Tuoti)."
+error = "Simulation output, not a measurement. The same seed and settings give the same numbers; the spread between seeds is the uncertainty."
+format = "CSV with one header row."
+
+[columns]
+"cell" = "The combination of settings (its row in cells.csv)"
+"invader" = "What the 2 households play"
+"seed" = "Random seed"
+"payoff_resident" = "Mean gain per game of the 28 other households, all playing the version"
+"payoff_invader" = "Mean gain per game of the 2"

@@ -1,0 +1,17 @@
+# Data dictionary for takeover-runs.csv
+name = "takeover-runs.csv"
+what = "One row per takeover run: a village shared by ATFT and the eight other strategies."
+source = "Runs of this model, December 2026, made before its file and some of its settings got their present names; the rules are the same. The settings of each cell are in cells.csv, under the present names."
+made_by = "tools/pack_data.py, from the BehaviorSpace tables of the runs"
+license = "GPL-3.0-or-later, same as the model (Copyright 2026 Thomas Tuoti)."
+error = "Simulation output, not a measurement. The same seed and settings give the same numbers; the spread between seeds is the uncertainty."
+format = "CSV with one header row."
+
+[columns]
+"cell" = "The combination of settings (its row in cells.csv)"
+"starting_share" = "Share of households that start with ATFT; the other strategies share the rest evenly"
+"seed" = "Random seed"
+"first_generation_75" = "First generation with at least 75 ATFT households of 100; empty if never"
+"first_generation_none" = "First generation with no ATFT household; empty if never"
+"final_households" = "ATFT households at the end"
+"generations" = "Generations played"

@@ -1,0 +1,15 @@
+# Data dictionary for defectors-kept-trades.csv
+name = "defectors-kept-trades.csv"
+what = "Trades that ALLD households made with a partner they keep, by what the partner plays, one row per long run and partner."
+source = "Runs of this model, December 2026, made before its file and some of its settings got their present names; the rules are the same. The settings of each cell are in cells.csv, under the present names."
+made_by = "tools/pack_data.py, from the BehaviorSpace tables of the runs"
+license = "GPL-3.0-or-later, same as the model (Copyright 2026 Thomas Tuoti)."
+error = "Simulation output, not a measurement. The same seed and settings give the same numbers; the spread between seeds is the uncertainty."
+format = "CSV with one header row."
+
+[columns]
+"cell" = "The combination of settings (its row in cells.csv)"
+"seed" = "Random seed"
+"partner" = "The partner's strategy"
+"trades" = "Number of trades over the run"
+"payoff" = "What those trades paid the ALLD household, in all"

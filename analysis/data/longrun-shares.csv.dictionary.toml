@@ -1,0 +1,14 @@
+# Data dictionary for longrun-shares.csv
+name = "longrun-shares.csv"
+what = "One row per long run and type: 3,000 generations with mutation, from equal shares."
+source = "Runs of this model, December 2026, made before its file and some of its settings got their present names; the rules are the same. The settings of each cell are in cells.csv, under the present names."
+made_by = "tools/pack_data.py, from the BehaviorSpace tables of the runs"
+license = "GPL-3.0-or-later, same as the model (Copyright 2026 Thomas Tuoti)."
+error = "Simulation output, not a measurement. The same seed and settings give the same numbers; the spread between seeds is the uncertainty."
+format = "CSV with one header row."
+
+[columns]
+"cell" = "The combination of settings (its row in cells.csv)"
+"seed" = "Random seed"
+"type" = "Strategy and preferences (+P partners, +A arbiters, +P+A both; PAT-4-T is ATFT with both)"
+"mean_share" = "Mean share of the households over generations 1,001 to 3,000"

@@ -1,0 +1,274 @@
+cell,experiment,households,standing_scope,arbiter_scores,gossip_reach,arbiter_accuracy,accuracy_spread,good_arbiter_share,preference_cost,version,among,rivals_have_preferences,strikes_to_leave,fresh_pick,partner_mode,arbiter_sharpness,who_keeps_partners,strategies,games,benefit,cost,error_rate,next_round_chance,arbiter_fee,reach,mutation_rate,selection_strength,runs
+C-a_in_n-g0.1_private,spread,100,per pair,private,0.1,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-g0.1_public,spread,100,per pair,public,0.1,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-g0.25_private,spread,100,per pair,private,0.25,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-g0.25_public,spread,100,per pair,public,0.25,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-g0.5_private,spread,100,per pair,private,0.5,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-g0.5_public,spread,100,per pair,public,0.5,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-g0_public,spread,100,per pair,public,0,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-g1_private,spread,100,per pair,private,1,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_n-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+A,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_pa-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+A,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_pa-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+A,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_pa-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+A,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-a_in_pa-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+A,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_a-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,ATFT,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_a-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_a-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,ATFT,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_a-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_p-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,ATFT,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_p-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_p-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,ATFT,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_p-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.025_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.025,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.025_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.025,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.05_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.05,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.05_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.05,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.1_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.1,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.1_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.1,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.2_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.2,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.2_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.2,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.4_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.4,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-cost0.4_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.4,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g0.1_private,spread,100,per pair,private,0.1,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g0.1_public,spread,100,per pair,public,0.1,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g0.25_private,spread,100,per pair,private,0.25,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g0.25_public,spread,100,per pair,public,0.25,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g0.5_private,spread,100,per pair,private,0.5,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g0.5_public,spread,100,per pair,public,0.5,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g0_public,spread,100,per pair,public,0,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-g1_private,spread,100,per pair,private,1,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-n_in_pa-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_n-g0.1_private,spread,100,per pair,private,0.1,0.7,0.4,0.5,0,ATFT+P,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_n-g0.25_private,spread,100,per pair,private,0.25,0.7,0.4,0.5,0,ATFT+P,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_n-g0.5_private,spread,100,per pair,private,0.5,0.7,0.4,0.5,0,ATFT+P,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_n-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+P,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_n-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+P,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_n-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+P,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_n-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+P,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_pa-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+P,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_pa-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+P,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_pa-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+P,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-p_in_pa-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+P,PAT-4-T,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_a-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_a-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_a-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,PAT-4-T,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_a-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,PAT-4-T,ATFT+A,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.025_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.025,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.025_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.025,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.05_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.05,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.05_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.05,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.1_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.1,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.1_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.1,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.2_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.2,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.2_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.2,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.4_gl,spread,100,global,as standing,0,0.7,0.4,0.5,0.4,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-cost0.4_pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0.4,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g0.1_private,spread,100,per pair,private,0.1,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g0.1_public,spread,100,per pair,public,0.1,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g0.25_private,spread,100,per pair,private,0.25,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g0.25_public,spread,100,per pair,public,0.25,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g0.5_private,spread,100,per pair,private,0.5,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g0.5_public,spread,100,per pair,public,0.5,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g0_public,spread,100,per pair,public,0,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-g1_private,spread,100,per pair,private,1,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_n-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,PAT-4-T,ATFT,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_p-k2-gl,spread,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_p-k2-pp,spread,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_p-k4-gl,spread,100,global,as standing,0,0.58,0.4,0.2,0,PAT-4-T,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+C-pa_in_p-k4-pp,spread,100,per pair,as standing,0,0.58,0.4,0.2,0,PAT-4-T,ATFT+P,false,2,true,random,0,,,3000,3,1,0.1,0.95,0,2,0,0.5,200
+L-gl-h20-9-all,long run,100,global,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-gl-h20-9-noALLD,long run,100,global,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone but ALLD,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-k2-gl,long run,100,global,as standing,0,0.7,0.4,0.5,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-k2-pp,long run,100,per pair,as standing,0,0.7,0.4,0.5,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-k4-gl,long run,100,global,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-k4-pp,long run,100,per pair,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h20-8-all,long run,100,per pair,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone,8,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h20-8-noALLD,long run,100,per pair,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone but ALLD,8,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h20-9-all,long run,100,per pair,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h20-9-noALLD,long run,100,per pair,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,everyone but ALLD,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h20-9-onlyATFT,long run,100,per pair,as standing,0,0.58,0.4,0.2,0,,,true,2,true,random,0,only ATFT,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h30-9-all,long run,100,per pair,as standing,0,0.62,0.4,0.3,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h30-9-noALLD,long run,100,per pair,as standing,0,0.62,0.4,0.3,0,,,true,2,true,random,0,everyone but ALLD,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h40-9-all,long run,100,per pair,as standing,0,0.66,0.4,0.4,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h40-9-noALLD,long run,100,per pair,as standing,0,0.66,0.4,0.4,0,,,true,2,true,random,0,everyone but ALLD,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h50-8-all,long run,100,per pair,as standing,0,0.7,0.4,0.5,0,,,true,2,true,random,0,everyone,8,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h50-8-noALLD,long run,100,per pair,as standing,0,0.7,0.4,0.5,0,,,true,2,true,random,0,everyone but ALLD,8,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h50-9-all,long run,100,per pair,as standing,0,0.7,0.4,0.5,0,,,true,2,true,random,0,everyone,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h50-9-noALLD,long run,100,per pair,as standing,0,0.7,0.4,0.5,0,,,true,2,true,random,0,everyone but ALLD,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+L-pp-h50-9-onlyATFT,long run,100,per pair,as standing,0,0.7,0.4,0.5,0,,,true,2,true,random,0,only ATFT,9,3000,3,1,0.1,0.95,0,2,0.01,0.5,40
+S-a-k2-gl-armed,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,ATFT+A,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-a-k2-gl-plain,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,ATFT+A,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-a-k2-pp-armed,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+A,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-a-k2-pp-plain,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+A,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-n-k2-gl-armed,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-n-k2-gl-plain,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-n-k2-pp-armed,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-n-k2-pp-plain,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-p-k2-gl-armed,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,ATFT+P,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-p-k2-gl-plain,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,ATFT+P,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-p-k2-pp-armed,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+P,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-p-k2-pp-plain,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+P,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-pa-k2-gl-armed,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-pa-k2-gl-plain,snapshot,30,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-pa-k2-pp-armed,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+S-pa-k2-pp-plain,snapshot,30,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,false,2,true,random,0,,,1000,3,1,0.1,0.95,0,2,0.01,0.5,140
+T-a-cost0.025_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.025,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.025_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.025,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.05_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.05,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.05_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.05,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.1_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.1,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.1_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.1,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.2_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.2,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.2_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.2,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.4_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.4,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-cost0.4_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.4,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g0.1_private,takeover,100,per pair,private,0.1,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g0.1_public,takeover,100,per pair,public,0.1,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g0.25_private,takeover,100,per pair,private,0.25,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g0.25_public,takeover,100,per pair,public,0.25,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g0.5_private,takeover,100,per pair,private,0.5,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g0.5_public,takeover,100,per pair,public,0.5,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g0_public,takeover,100,per pair,public,0,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-g1_private,takeover,100,per pair,private,1,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k1-gl-armed,takeover,100,global,as standing,0,0.75,0.5,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k1-gl-plain,takeover,100,global,as standing,0,0.75,0.5,0.5,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k1-pp-armed,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k1-pp-plain,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k2-gl-armed,takeover,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k2-gl-plain,takeover,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k2-pp-armed,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k2-pp-plain,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k3-gl-armed,takeover,100,global,as standing,0,0.65,0.3,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k3-gl-plain,takeover,100,global,as standing,0,0.65,0.3,0.5,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k3-pp-armed,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k3-pp-plain,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k4-gl-armed,takeover,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k4-gl-plain,takeover,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k4-pp-armed,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+A,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-a-k4-pp-plain,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+A,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k1-gl-plain,takeover,100,global,as standing,0,0.75,0.5,0.5,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k1-pp-plain,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k2-gl-plain,takeover,100,global,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k2-pp-plain,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k3-gl-plain,takeover,100,global,as standing,0,0.65,0.3,0.5,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k3-pp-plain,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k4-gl-plain,takeover,100,global,as standing,0,0.58,0.4,0.2,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-fixed-k4-pp-plain,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT,,false,2,true,ongoing,8,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.025_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.025,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.025_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.025,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.05_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.05,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.05_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.05,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.1_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.1,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.1_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.1,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.2_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.2,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.2_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.2,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.4_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.4,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-cost0.4_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.4,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g0.1_private,takeover,100,per pair,private,0.1,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g0.1_public,takeover,100,per pair,public,0.1,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g0.25_private,takeover,100,per pair,private,0.25,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g0.25_public,takeover,100,per pair,public,0.25,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g0.5_private,takeover,100,per pair,private,0.5,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g0.5_public,takeover,100,per pair,public,0.5,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g0_public,takeover,100,per pair,public,0,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-g1_private,takeover,100,per pair,private,1,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k1-gl-armed,takeover,100,global,as standing,0,0.75,0.5,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k1-gl-plain,takeover,100,global,as standing,0,0.75,0.5,0.5,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k1-pp-armed,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k1-pp-plain,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k2-gl-armed,takeover,100,global,as standing,0,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k2-gl-plain,takeover,100,global,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k2-pp-armed,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k2-pp-plain,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k3-gl-armed,takeover,100,global,as standing,0,0.65,0.3,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k3-gl-plain,takeover,100,global,as standing,0,0.65,0.3,0.5,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k3-pp-armed,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k3-pp-plain,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k4-gl-armed,takeover,100,global,as standing,0,0.58,0.4,0.2,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k4-gl-plain,takeover,100,global,as standing,0,0.58,0.4,0.2,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k4-pp-armed,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-n-k4-pp-plain,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.025_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.025,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.025_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.025,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.05_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.05,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.05_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.05,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.1_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.1,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.1_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.1,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.2_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.2,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.2_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.2,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.4_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.4,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-cost0.4_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.4,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g0.1_private,takeover,100,per pair,private,0.1,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g0.1_public,takeover,100,per pair,public,0.1,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g0.25_private,takeover,100,per pair,private,0.25,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g0.25_public,takeover,100,per pair,public,0.25,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g0.5_private,takeover,100,per pair,private,0.5,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g0.5_public,takeover,100,per pair,public,0.5,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g0_public,takeover,100,per pair,public,0,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-g1_private,takeover,100,per pair,private,1,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k1-gl-armed,takeover,100,global,as standing,0,0.75,0.5,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k1-gl-plain,takeover,100,global,as standing,0,0.75,0.5,0.5,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k1-pp-armed,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k1-pp-plain,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k2-gl-armed,takeover,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k2-gl-plain,takeover,100,global,as standing,0,0.7,0.4,0.5,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k2-pp-armed,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k2-pp-plain,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k3-gl-armed,takeover,100,global,as standing,0,0.65,0.3,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k3-gl-plain,takeover,100,global,as standing,0,0.65,0.3,0.5,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k3-pp-armed,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k3-pp-plain,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k4-gl-armed,takeover,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k4-gl-plain,takeover,100,global,as standing,0,0.58,0.4,0.2,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k4-pp-armed,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+P,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-p-k4-pp-plain,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,ATFT+P,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.025_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.025,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.025_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.025,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.05_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.05,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.05_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.05,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.1_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.1,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.1_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.1,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.2_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.2,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.2_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.2,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.4_gl,takeover,100,global,as standing,0,0.7,0.4,0.5,0.4,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-cost0.4_pp,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0.4,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g0.1_private,takeover,100,per pair,private,0.1,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g0.1_public,takeover,100,per pair,public,0.1,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g0.25_private,takeover,100,per pair,private,0.25,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g0.25_public,takeover,100,per pair,public,0.25,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g0.5_private,takeover,100,per pair,private,0.5,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g0.5_public,takeover,100,per pair,public,0.5,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g0_public,takeover,100,per pair,public,0,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-g1_private,takeover,100,per pair,private,1,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k1-gl-armed,takeover,100,global,as standing,0,0.75,0.5,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k1-gl-plain,takeover,100,global,as standing,0,0.75,0.5,0.5,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k1-pp-armed,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k1-pp-plain,takeover,100,per pair,as standing,0,0.75,0.5,0.5,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k2-gl-armed,takeover,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k2-gl-plain,takeover,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k2-pp-armed,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k2-pp-plain,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k3-gl-armed,takeover,100,global,as standing,0,0.65,0.3,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k3-gl-plain,takeover,100,global,as standing,0,0.65,0.3,0.5,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k3-pp-armed,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k3-pp-plain,takeover,100,per pair,as standing,0,0.65,0.3,0.5,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k4-gl-armed,takeover,100,global,as standing,0,0.58,0.4,0.2,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k4-gl-plain,takeover,100,global,as standing,0,0.58,0.4,0.2,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k4-pp-armed,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,PAT-4-T,,true,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa-k4-pp-plain,takeover,100,per pair,as standing,0,0.58,0.4,0.2,0,PAT-4-T,,false,2,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa_nofresh-k2-gl-armed,takeover,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,2,false,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa_nofresh-k2-pp-armed,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,2,false,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa_s1-k2-gl-armed,takeover,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,1,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa_s1-k2-pp-armed,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,1,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa_s3-k2-gl-armed,takeover,100,global,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,3,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
+T-pa_s3-k2-pp-armed,takeover,100,per pair,as standing,0,0.7,0.4,0.5,0,PAT-4-T,,true,3,true,random,0,,,300,3,1,0.1,0.95,0,2,0.01,0.5,240
