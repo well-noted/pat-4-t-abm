@@ -78,6 +78,10 @@ Then set `atft-version` to ATFT and run the same `seed` again. The same seed and
 
 <sup>*The village of 100 after about 300 generations, `seed` 3. Ivory houses are in good standing with everyone, and bluer ones with fewer; a lime ring marks a household that judges well. Rendered by Logos modeling software.*</sup>
 
+## Model description
+
+[ODD.md](ODD.md) describes the whole model in the ODD format (Overview, Design concepts, Details): its variables, its parameters, the order of events, and every rule.
+
 ## Repeat the experiments
 
 The ten experiments behind the results are in the model, under Tools > BehaviorSpace. Together they are about 38,000 runs, and most of them take hours; to try one, copy it and shorten its list of seeds. The same settings and seed give the same run.
