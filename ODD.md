@@ -166,7 +166,7 @@ The view and the plots are updated afterward. The button **play many** and the e
 
 **Objectives.** Only copying uses an objective: the household's gain per round over the generation, fees included and the cost of preferences taken off. Partners and arbiters are chosen by rules that do not calculate payoffs.
 
-**Learning.** Households that prefer arbiters learn who judges well from the verdicts on their own calls, or from everybody's calls when scores are public. Scores carry over from game to game. With private scores, a household that takes up or drops this preference loses its scores.
+**Learning.** Households that prefer arbiters learn who judges well from the verdicts on their own calls, or from everybody's calls when scores are public. Scores carry over from game to game within a run; `setup` and **play many** start them over at 1. With private scores, a household that takes up or drops this preference loses its scores.
 
 **Prediction.** Households make no explicit predictions. Preferring a partner or an arbiter assumes that those who behaved or judged well before will do so again.
 

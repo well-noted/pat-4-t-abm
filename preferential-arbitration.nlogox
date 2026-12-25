@@ -9,14 +9,15 @@
 ; played among households placed on a map. Author: Thomas Tuoti.
 ;
 ; Every round some pairs of households trade: each side sends a tit (cooperates) or a tat (defects). A
-; household that sees a tat it did not expect calls an arbiter, a third household within the caller's
-; range, who hears both claims and gives a verdict that is right with probability arbiter-accuracy. The rules
+; household whose strategy calls arbiters, and that sees a tat it did not expect, calls a third household within its
+; range as arbiter, who hears both claims and gives a verdict that is right with probability arbiter-accuracy. The rules
 ; of one trade are the paper's (section 1 below).
 ;
 ; partner-mode says who trades:
 ;   "random": each household starts one trade a round with a household in its range, any one alike;
-;   "ongoing": each household trades every round with its two closest households, and its arbiter is its
-;     other close neighbor;
+;   "ongoing": two households are partners when either is among the other's two closest, so some have more than two;
+;     partners trade every round, and a caller's arbiter is its nearest partner other than the accused (or, with
+;     ongoing-arbiter "from range", a household in its range);
 ;   "preferential": as random, but each household weighs the households in its range, and the weights
 ;     shift toward the households it sees in good standing; with choice-sharpness above 0 each weight is also
 ;     scaled by how often that household cooperated with it this game (graded partner choice, see pick-weights);
@@ -40,10 +41,11 @@
 ; for strategy, invader and strategy-list; inside the model the strategy stays "ATFT" and the traits are lists of their
 ; own. Each trait can cost its carrier preference-cost a round (see pay-for-preferences), and the strategies in no-keep
 ; never carry P.
-; Two settings make reputations more or less public (both off by default):
+; Two settings make reputations more or less public:
 ;   arbiter-scores: whether the callers' scores of the arbiters are each caller's own or one public score per arbiter
-;     (see public-scores?);
-;   gossip-reach, with per-pair standing: how likely a household is to hear about its neighbors' trades (see spread-news).
+;     (see public-scores?; by default they are public when standings are);
+;   gossip-reach, with per-pair standing: how likely a household is to hear about its neighbors' trades (see spread-news;
+;     0, the default, is off).
 ;
 ; The parts of this file: 1. THE RULES of one trade between two households, 2. ONE ROUND, 3. THE EXACT SOLVER (for
 ; layouts where the trades are fixed or few), 4. THE SIMULATION, and 5. THE VIEW, which only replays decided rounds and
@@ -51,15 +53,15 @@
 
 ; Draw order: breeds draw in the order they are declared, links under turtles.
 breed [ rings-under ring-under ]     ; the range ring of the selected household
-breed [ houses house ]
+breed [ houses house ]               ; the households
 breed [ halos halo ]                 ; the arbiter's ring, the select ring
 breed [ walkers walker ]             ; family members carrying a tit, a tat or a claim
 breed [ marks mark ]                 ; flags, verdict arrows and checks, fee labels
 
-undirected-link-breed [ partners partner ]   ; ongoing mode: each household and its two closest
+undirected-link-breed [ partners partner ]   ; ongoing mode: each pair of partners
 undirected-link-breed [ prefs pref ]         ; preferential mode: the selected household's weights
-undirected-link-breed [ trades trade ]       ; this round: accepted (thin, white) or disputed (thick, pink)
-undirected-link-breed [ summons summon ]     ; this round: a party and the arbiter (pink)
+undirected-link-breed [ trades trade ]       ; this round: accepted (thin, white) or disputed (thick, in the triad's hue)
+undirected-link-breed [ summons summon ]     ; this round: a party and the arbiter (in the triad's hue)
 
 houses-own [
   hnum              ; 1 to N (the household's index in hh is hnum - 1)
@@ -71,10 +73,10 @@ houses-own [
   bad-n             ; and how many of those see it in bad standing
   trades-now        ; trades in the last round
   gen-pay           ; evolve? on: pay + fee summed over the current generation's games
-  tot-sum           ; over games: sum and sum of squares of pay + fee
-  tot-sumsq
-  fee-sum
-  fee-sumsq
+  tot-sum           ; over games: the sum of pay + fee
+  tot-sumsq         ; and of its squares
+  fee-sum           ; over games: the sum of the fees alone
+  fee-sumsq         ; and of their squares
   ; with the traits in play: this game's counts for trait-trace
   game-trades       ; its trades
   game-kin          ; those with an ATFT household (any version)
@@ -83,10 +85,20 @@ houses-own [
   game-fresh        ; its fresh picks (see fresh-picks)
 ]
 
-turtles-own [ kind base ]           ; the view: what a walker, mark or ring is, and its color before fading
-walkers-own [ from-h to-h mv slip? ]
-marks-own [ rise ]
-links-own [ lbase ]
+; the view
+turtles-own [
+  kind              ; what it is: a walker "trade" or "claim"; a ring "arbiter", "ghost", "select" or "accurate"; a mark
+                    ; "flag", "fall", "cleared", "no-arbiter", "label" or "letter"
+  base              ; its color before fading (rings and marks)
+]
+walkers-own [
+  from-h            ; the house it sets out from
+  to-h              ; the house it walks to
+  mv                ; what it carries: "C" (a tit), "D" (a tat) or "claim"
+  slip?             ; true when it carries a tat that was meant as a tit
+]
+marks-own [ rise ]                  ; how far a label drifts upward in each frame; 0 for the other marks
+links-own [ lbase ]                 ; the color of a line before fading
 patches-own [ tint ]                ; the view: the hue of the triad whose faint fill covers this patch, or 0
 
 globals [
@@ -94,7 +106,8 @@ globals [
   ; These have no slider, switch or chooser on the interface. To use one, type for example
   ;     set partner-mode "ongoing"
   ; in the command center (or name it in a BehaviorSpace experiment) and press setup. Setup keeps the value; a
-  ; setting nobody has set takes its default, given in brackets (see fill-in-settings).
+  ; setting nobody has set takes its default, given in brackets (see fill-in-settings). trust-floor and avoid-floor
+  ; cannot be 0, which counts as not set.
   ; who trades
   partner-mode               ; ["random"] "random", "ongoing" or "preferential": who trades with whom (see the top of this file)
   ongoing-arbiter            ; ["nearest partner"] ongoing partners: who judges, "nearest partner" or "from range"
@@ -126,7 +139,7 @@ globals [
 
   ; the neighborhood
   hh                ; the households, in index order
-  n-hh
+  n-hh              ; the number of households
   strats            ; their strategies, in index order
   area              ; the map's usable area, in patches
   spacing           ; the typical house spacing, sqrt (area / N)
@@ -138,8 +151,8 @@ globals [
   close-list        ; ongoing mode: for each household, its partners, nearest first
   partner-pairs     ; ongoing mode: the pairs that trade every round, [ a b ] with a < b
   ; the current game
-  round-no
-  game-over?
+  round-no          ; the rounds decided so far in this game
+  game-over?        ; true when the last round ended the game; the next go starts a new one
   records           ; local and per pair: "x in y's eyes", key x * 10000 + y (absent means good)
   mems              ; what each side of a pair remembers, key a * 10000 + b (a < b): [ memory-a memory-b ]
   trust-w           ; arbiter-by-trust? on: the trust weights not at 1, key caller * 10000 + candidate (see shift-trust)
@@ -149,29 +162,29 @@ globals [
   round-results     ; the last round, decided: [ a b events result ] for each trade
   round-sources     ; while a round's standings are set: [ key fell? ok? ] for every source
   ; counts of the last round, for the plots
-  n-trades
-  n-moves
-  n-coops
-  n-disputes
-  n-against-caller
-  n-against-accused
-  n-arb-errors
+  n-trades          ; trades
+  n-moves           ; moves, two for each trade
+  n-coops           ; moves that were tits, as executed
+  n-disputes        ; calls that were judged
+  n-against-caller  ; verdicts against the caller
+  n-against-accused ; verdicts against the accused
+  n-arb-errors      ; wrong verdicts
   n-lapsed          ; calls that found no free arbiter (one-dispute-per-arbiter? on)
   n-fee-accused     ; this round: verdicts whose fee the accused paid
   n-fee-caller      ; this round: verdicts whose fee the caller paid
   busy              ; one-dispute-per-arbiter? on: this round's arbiters, [ arbiter pair-key ] (pair-key a * 10000 + b, a < b)
   busy-arbs         ; the same arbiters, alone
   ; statistics over games
-  games
-  ; sums since the last reset-stats, for the measures over many games (rounds, moves, cooperations, disputes, ...)
-  exp-rounds
-  exp-moves
-  exp-coops
-  exp-disputes
-  exp-against-caller
-  exp-against-accused
-  exp-arb-errors
-  exp-lapsed
+  games             ; games ended since the last reset-stats
+  ; sums since the last reset-stats, for the measures over many games
+  exp-rounds        ; rounds
+  exp-moves         ; moves
+  exp-coops         ; moves that were tits, as executed
+  exp-disputes      ; calls that were judged
+  exp-against-caller ; verdicts against the caller
+  exp-against-accused ; verdicts against the accused
+  exp-arb-errors    ; wrong verdicts
+  exp-lapsed        ; calls that found no free arbiter
   exp-good-sum      ; share-good summed over rounds
   exp-conc-sum      ; partner-concentration summed over games (at each game's end)
   exp-conf-sum      ; conflict-share of each round with a trade, summed
@@ -194,8 +207,9 @@ globals [
   ; good-arbiter-share, arbiter-sharpness; see set-accuracies and count-verdict)
   arb-accs          ; each household's accuracy as an arbiter, fixed at setup (all arbiter-accuracy when accuracy-spread is 0)
   arb-high          ; each household: true when it has the high accuracy (only with accuracy-spread above 0)
-  arb-rep           ; arbiter-sharpness above 0: the callers' scores of the arbiters, key caller * 10000 + arbiter
-                    ; (public scores: one per arbiter, key arbiter); cleared at setup only, kept for the whole run
+  arb-rep           ; the callers' scores of the arbiters, key caller * 10000 + arbiter (public scores: one per arbiter, key
+                    ; arbiter); kept from game to game, cleared at setup and when play many starts; a household that gains
+                    ; or loses trait A loses its private scores (see set-traits)
   last-cands        ; the number of candidates the last arbiter pick chose among
   acc-by-strat      ; at the last reset-stats: [ strategy mean-accuracy households ] for each strategy present
   exp-verdicts      ; verdicts by a third household since the last reset-stats (the outside arbiter is not counted)
@@ -210,7 +224,7 @@ globals [
   no-keep           ; strategies whose households never keep partners: a list of names, empty after setup. To use it:
                     ; setup set no-keep [ "ALLD" ] read-strategies
   coins-p           ; the coins of the households whose starting traits are drawn, tossed at setup
-  coins-a
+  coins-a           ; the same for trait A
   kept              ; the partner each household keeps in this game, or -1
   kept-since        ; the rounds played before that partner was first picked
   notices           ; the counted defections of that partner in a row
@@ -218,13 +232,13 @@ globals [
   keeping           ; this round: the partner it kept from an earlier round, or -1
   evo-types         ; evolve? on: per generation, the households of each type (see type-of), as evo-counts
   ; the trait trace since the last reset-stats, one number per type (observation only; see trait-trace)
-  tt-rounds
-  tt-trades
-  tt-kin
-  tt-pay
-  tt-verdicts
-  tt-right
-  tt-fresh
+  tt-rounds         ; rounds, counted for each household
+  tt-trades         ; trades
+  tt-kin            ; trades with an ATFT household
+  tt-pay            ; payoffs and fees
+  tt-verdicts       ; verdicts by a household on its calls
+  tt-right          ; those that were right
+  tt-fresh          ; fresh picks
   ; bonds that ended, one number per type of the keeper and kind of its partner (type * 2, plus 1 for an ATFT partner)
   tt-bonds          ; how many
   tt-bond-rounds    ; their rounds
@@ -238,11 +252,11 @@ globals [
   kt-pay            ; the keeper's payoff in them
   ; the exact solution
   exact-pay         ; expected total of each household: trades plus arbiter fees
-  exact-fee
-  exact-calls
-  chain-states
+  exact-fee         ; the part of it from arbiter fees
+  exact-calls       ; expected number of calls each household makes
+  chain-states      ; how many states the solver used, or -1 when there is no exact solution
   exact-note        ; why there is no exact solution, or ""
-  pcache
+  pcache            ; the solver's results for one trade, kept for reuse (see pair-classes)
   ex-pairs          ; the trades the solver knows: [ a b arbiter-of-a's-call arbiter-of-b's-call ] (-1: outside)
   ex-subsets        ; [ probability [ pair indices ] ]: which of them trade in a round
   ; the view
@@ -258,24 +272,25 @@ globals [
   anim-follow       ; follow next dispute: the call to follow, or []
   anim-wait         ; seconds per frame this round
   generations-drawn ; the generations the plot of the strategies shows, -1 when it starts over
-  pal-bg
-  pal-tit
-  pal-tat
-  pal-accept
-  pal-tri
-  pal-good
-  pal-bad
-  pal-ring
-  pal-partner
-  pal-white
+  ; the colors, set by set-palette
+  pal-bg            ; the map
+  pal-tit           ; a tit; also the lines to a kept or preferred partner
+  pal-tat           ; a tat
+  pal-accept        ; the line of a trade nobody disputes
+  pal-tri           ; a claim, or a call, that has no hue of its own
+  pal-good          ; a house in good standing
+  pal-bad           ; a house in bad standing
+  pal-ring          ; the selected household's range and its partner lines
+  pal-partner       ; the other partner lines (ongoing mode)
+  pal-white         ; the select ring, and the marks of a verdict
   ; assortment: trade sides this run (for atft-assortment) and this generation (evolve? on); a side is one household
   ; of one trade, so a trade adds 2 sides
   side-n            ; all sides
   side-a            ; sides held by ATFT
   side-aa           ; sides held by ATFT whose partner is ATFT
-  gen-side-n
-  gen-side-a
-  gen-side-aa
+  gen-side-n        ; all sides, this generation
+  gen-side-a        ; sides held by ATFT
+  gen-side-aa       ; sides held by ATFT whose partner is ATFT
   ; evolving populations (evolve? on): households copy the strategies of households in their range between games
   evo-pool          ; the strategies a mutation draws from
   evo-counts        ; per generation, the households playing each strategy (all-strategies order); item 0 is the start
@@ -393,10 +408,13 @@ end
 ; 2. ONE ROUND
 ; ===========================================================================================
 
+; True when standing-scope is "global": each household has one standing, which everyone sees.
 to-report scope-global?
   report standing-scope = "global"
 end
 
+; True when standing-scope is "local": each household keeps its own record of every other, and a verdict also reaches
+; the arbiter who gave it.
 to-report scope-local?
   report standing-scope = "local"
 end
@@ -431,7 +449,8 @@ end
 ; ---- who trades ----
 
 ; The pairs that trade this round, [ a b ] with a < b, in order. Ongoing: the fixed partner pairs. Random and
-; preferential: every household with someone in range picks one partner; a pair picked by both trades once.
+; preferential: every household with someone in range picks one partner; a pair picked by both trades once. With
+; households that keep partners, their fresh picks are added (see fresh-picks).
 ; (No table is made per round: the table extension slows down as tables pile up.)
 to-report pick-trades
   if partner-mode = "ongoing" [ report partner-pairs ]
@@ -533,11 +552,12 @@ to judge-partner [ x y move target-standing defector-standing meant? ]
   ]
 end
 
-; The strategies whose moves read standing, and those that call arbiters.
+; The strategies whose moves read standing.
 to-report reads-standing? [ s ]
   report s = "ATFT" or s = "TOLERANT" or s = "CHEATER"
 end
 
+; The strategies that can call an arbiter. Only their households can carry trait A, learning arbiters.
 to-report calls-arbiters? [ s ]
   report s = "ATFT" or s = "CHEATER" or s = "TFTA"
 end
@@ -559,6 +579,8 @@ to-report version-name [ x ]
   report type-name (item x strats) (item x keeps) (item x learns)
 end
 
+; The name of strategy s with its traits: "PAT-4-T" for ATFT with both P and A, otherwise s followed by "+P", "+A",
+; both, or neither.
 to-report type-name [ s p? a? ]
   if s = "ATFT" and p? and a? [ report "PAT-4-T" ]
   report (word s (ifelse-value p? [ "+P" ] [ "" ]) (ifelse-value a? [ "+A" ] [ "" ]))
@@ -672,9 +694,10 @@ to-report sharpness-of [ x ]
   report ifelse-value (traits-on? and item x learns) [ 8 ] [ 0 ]
 end
 
-; The arbiter of a call: a third household chosen by the caller. Ongoing: the caller's nearest partner other
-; than the accused. Otherwise a household in the caller's range other than the accused, at random (or the
-; nearest, with arbiter-choice "nearest"). Trades are only between households that both have such a third
+; The arbiter of a call: a third household chosen by the caller. Ongoing, with ongoing-arbiter "nearest partner": the
+; caller's nearest partner other than the accused. Otherwise a household in the caller's range other than the accused,
+; at random (or the nearest, with arbiter-choice "nearest"). A caller that weighs its candidates picks among the same
+; households by weight instead (see trust-pick). Trades are only between households that both have such a third
 ; household, so there always is one; only abstract-arbiter-fallback? lets a pair without one trade, and then its
 ; calls go to the paper's outside arbitrator (reported as -1).
 to-report choose-arbiter [ caller accused ]
@@ -740,11 +763,14 @@ to-report public-scores?
 end
 
 ; Caller x's score of arbiter j: 1 until j has judged one of x's calls (public scores: one per arbiter,
-; moved by every call j judges). Kept for the whole run: arb-rep is cleared at setup, not at each game.
+; moved by every call j judges). Scores last from game to game: arb-rep is cleared at setup and when play many or play
+; until one starts, and set-traits removes the private scores of a household that gains or loses trait A.
 to-report rep-of [ x j ]
   report table:get-or-default arb-rep (rep-key x j) 1
 end
 
+; The key in arb-rep of caller x's score of arbiter j: j alone when scores are public, x * 10000 + j when they are
+; private.
 to-report rep-key [ x j ]
   report ifelse-value public-scores? [ j ] [ x * 10000 + j ]
 end
@@ -754,8 +780,8 @@ end
 ; round's start. right?: the finding was D, which is what the caller sees. A call follows only a D the caller saw
 ; (calls-arbitrator?), and perception is exact, so a finding of C is a wrong verdict and a finding of D a right one; the
 ; accused's own error does not enter, since the arbiter judges the move as executed. Counts the verdict for the trace
-; reporters and, with arbiter-sharpness above 0, moves x's score of z learning-rate of the way toward 1 (right) or 0
-; (wrong). No random numbers.
+; reporters and, when x's verdicts move a score (see scores-arbiters?), moves the score of z learning-rate of the way
+; toward 1 (right) or 0 (wrong). No random numbers.
 to count-verdict [ x z right? n-cands ]
   set exp-verdicts exp-verdicts + 1
   if right? [ set exp-verdicts-right exp-verdicts-right + 1 ]
@@ -832,6 +858,8 @@ to shift-trust
   foreach bad [ k -> if not table:has-key? trust-w k [ move-trust k ] ]
 end
 
+; Moves the trust weight under key k (x * 10000 + y) learning-rate of the way toward its target: 1 when x sees y in
+; good standing, otherwise trust-floor.
 to move-trust [ k ]
   let x floor (k / 10000)
   let y k mod 10000
@@ -880,7 +908,7 @@ to-report draw-events [ a b ]
   report (list gen-a gen-b err-a err-b (u-a < arbiter-accuracy) (u-b < arbiter-accuracy) u-a u-b)
 end
 
-; The strategies of the rules section plus plain tit-for-tat, which only this model has. TFT copies its partner's
+; The strategies of the rules section plus plain tit-for-tat. TFT copies its partner's
 ; last move (it starts with C, like every memory), calls no arbiter (calls-arbitrator? reports false for any strategy
 ; it does not name), and needs no standing: an error echoes between two TFTs until another error cancels it. Its
 ; standing is still kept, as for every household, because what others do to it depends on how they see it.
@@ -889,6 +917,8 @@ to-report hood-intended-move [ strat own-standing partner-standing memory genero
   report intended-move strat own-standing partner-standing memory generous?
 end
 
+; What a household remembers after a trade: with TFT its partner's move, with every other strategy what next-memory
+; reports.
 to-report hood-next-memory [ strat own-intended partner-move finding ]
   if strat = "TFT" [ report partner-move ]
   report next-memory strat own-intended partner-move finding
@@ -978,6 +1008,9 @@ to-report resolve-core [ strat-a strat-b sa sb ma mb ev a b ]
     finding-a finding-b ia ib va? vb? arb-a arb-b sa sb lapsed-a? lapsed-b? fees-a fees-b right-a? right-b? cands-a cands-b)
 end
 
+; Resolves the trade of households a and b under the events ev (see resolve-core), with their strategies, their
+; standings in each other's eyes, and what each remembers of the other. A pair that has not met in this game remembers
+; cooperation.
 to-report resolve-trade [ a b ev ]
   let m table:get-or-default mems (a * 10000 + b) [ "C" "C" ]
   report resolve-core (item a strats) (item b strats) (standing-of a b) (standing-of b a) (item 0 m) (item 1 m) ev a b
@@ -1005,6 +1038,9 @@ to play-round
   set game-over? not (random-float 1 < next-round-chance)
 end
 
+; Carries out the decided round (round-results): payoffs, arbiter fees, memories, kept partners, scores and counts,
+; trade by trade; then what the preferences cost, the standings, the weights that follow them, and the running sums.
+; Only gossip draws random numbers here (see spread-news).
 to apply-results
   if trace? [ tr-round ]
   foreach hh [ h -> ask h [ set trades-now 0 ] ]
@@ -1022,7 +1058,6 @@ to apply-results
   foreach round-results [ t ->
     let a item 0 t
     let b item 1 t
-    let ev item 2 t
     let r item 3 t
     ask item a hh [ set pay pay + item 0 r  set trades-now trades-now + 1 ]
     ask item b hh [ set pay pay + item 1 r  set trades-now trades-now + 1 ]
@@ -1068,7 +1103,7 @@ to apply-results
         ]
       ]
     ]
-    if trace? [ tr-trade a b ev r ]
+    if trace? [ tr-trade a b r ]
   ]
   if preference-cost > 0 and traits-on? [ pay-for-preferences ]
   if trace? [ tr-round-end ]
@@ -1204,11 +1239,14 @@ to spread-news [ x y fell? ok? ]
   ]
 end
 
+; Adds one source to round-sources: the key of the standing it speaks about (the record x * 10000 + y, or with global
+; standing the household), whether by this source the household fell, and whether it may return to good standing.
 to add-source [ key fell? ok? ]
   set round-sources lput (list key fell? ok?) round-sources
 end
 
-; Preferential mode, after the standings: each weight moves learning-rate of the way toward its target. No random numbers.
+; Preferential mode, after the standings: each weight moves learning-rate of the way toward its target. No random
+; numbers.
 to shift-preferences
   set weights (map [ [x c ws] -> (map [ [y w] -> w + learning-rate * ((pref-target x y) - w) ] c ws) ] (range n-hh) cand weights)
 end
@@ -1290,10 +1328,12 @@ to-report strategy-accuracies
     filter [ s -> member? s strats ] all-strategies
 end
 
+; The indices of the households whose strategy is s. "ATFT" counts every version of ATFT.
 to-report strategy-households [ s ]
   report filter [ i -> item i strats = s ] (range n-hh)
 end
 
+; True when graded partner choice is on: preferential mode with choice-sharpness above 0.
 to-report graded?
   report choice-sharpness > 0 and partner-mode = "preferential"
 end
@@ -1311,6 +1351,8 @@ to-report pick-weights [ x ]
   report (map [ [y w] -> w * exp (choice-sharpness * ((score-of x y) - 1)) ] (item x cand) (item x weights))
 end
 
+; x's score of y in graded partner choice: 1 at the start of a game, then moved by y's moves toward x (see
+; pick-weights).
 to-report score-of [ x y ]
   report table:get-or-default scores (x * 10000 + y) 1
 end
@@ -1339,6 +1381,7 @@ to move-score [ x y move kept? ]
   table:put scores (x * 10000 + y) (s + learning-rate * ((ifelse-value (move = "C") [ 1 ] [ 0 ]) - s))
 end
 
+; 1 for true, 0 for false: for counting and for keys.
 to-report b2n [ x ]
   report ifelse-value x [ 1 ] [ 0 ]
 end
@@ -1346,10 +1389,11 @@ end
 ; ===========================================================================================
 ; 3. THE EXACT SOLVER
 ; ===========================================================================================
-; The solver needs to know which trades can happen and who judges each call. That holds when partners are
-; ongoing (the trades are fixed, and so are the arbiters), and in random mode (or preferential mode with
-; learning-rate 0 or both floors 1, which plays the same) when the households' choices can be listed and every caller
-; has at most one household to ask. Then:
+; The solver needs to know which trades can happen and who judges each call. It can solve ongoing partners, whose trades
+; are fixed, and random partners (or preferential mode with weights that cannot change the picks) when the households'
+; choices are few enough to list. In both, every caller's arbiter must be fixed: there is one household to ask, or the
+; nearest is asked. It refuses a game in which a pick, an arbiter or a verdict's accuracy depends on what happened
+; before, or on who judges (exact-structure gives the reason). Then:
 ; - standing per pair, with the trades fixed: each trade is the two-player chain, the state being
 ;   [ standing-a standing-b memory-a memory-b ]; a household's value is the sum of its sides' values, plus
 ;   arbiter-fee times the expected calls of the trades it judges when arbiter-paid? is on;
@@ -1434,10 +1478,13 @@ to-report solve-linear [ rows n ]
   report n-values nrhs [ j -> map [ row -> item (n + j) row ] m ]
 end
 
+; The most states the exact solver builds for a chain over standings; a game that needs more is left to the
+; simulation.
 to-report max-chain-states
   report 1500
 end
 
+; The list lst with x added to its item i.
 to-report add-at [ lst i x ]
   report replace-item i lst ((item i lst) + x)
 end
@@ -1590,6 +1637,9 @@ to-report pair-chain [ strat-a strat-b ]
   report (list (item 0 (item 0 sol)) (item 0 (item 1 sol)) n (item 0 (item 2 sol)) (item 0 (item 3 sol)))
 end
 
+; The exact solution when standing is per pair and the same trades happen every round. It solves the two-player chain
+; once for each combination of strategies, then adds up each household's expected payoffs and calls over its trades,
+; and the fees of the arbiter of each call. chain-states adds the states of every pair's chain.
 to exact-pair-sum
   let cache table:make
   foreach ex-pairs [ ep ->
@@ -1612,7 +1662,8 @@ end
 
 ; What one trade does in one round from this pair state, reduced to classes: [ expected-pay-a expected-pay-b
 ; expected-calls-a expected-calls-b classes ], a class being [ probability fell-a fell-b ok-a ok-b memory-a memory-b
-; then, for A's call and for B's call (judged by their arbiters): speaks-about-a fell-a ok-a speaks-about-b fell-b ok-b ].
+; then, for A's call and for B's call (judged by their arbiters): speaks-about-a fell-a ok-a speaks-about-b fell-b
+; ok-b ].
 to-report pair-classes [ strat-a strat-b pair-state ]
   let outs pair-outcomes strat-a strat-b pair-state
   let epa 0
@@ -1809,7 +1860,7 @@ to compute-exact
   set exact-pay (map [ [x y] -> x + y ] exact-pay exact-fee)
 end
 
-; For the command center: the exact expected totals, printed.
+; For the command center: solves the game exactly and prints the expected totals of the first 12 households.
 to compute-exact-button
   carefully [
     need-setup
@@ -1826,6 +1877,8 @@ end
 ; 4. THE SIMULATION
 ; ===========================================================================================
 
+; The colors of the view, as red, green and blue from 0 to 255 (what each is for stands beside its name in the
+; declarations).
 to set-palette
   set pal-bg [ 12 16 26 ]
   set pal-tit [ 40 205 235 ]
@@ -1839,14 +1892,15 @@ to set-palette
   set pal-white [ 255 255 255 ]
 end
 
-; When the model is opened in the application.
+; Runs when the model is opened: gives the settings without a control their defaults.
 to startup
   fill-in-settings
 end
 
 ; Every setting without a control that nobody has set (NetLogo starts it at 0) takes its default. For choice-sharpness,
 ; stick-prob and arbiter-sharpness the default is 0. The picture's settings can be 0 by choice, so they take their
-; defaults only once.
+; defaults only once. For the others 0 means that nobody has set them, so trust-floor and avoid-floor cannot be 0; use a
+; small number instead.
 to fill-in-settings
   if partner-mode = 0 [ set partner-mode "random" ]
   if ongoing-arbiter = 0 [ set ongoing-arbiter "nearest partner" ]
@@ -1907,10 +1961,13 @@ to clear-all-but-settings
   set picture-settings? item 22 mine
 end
 
+; Stops with a message when setup has not been run yet.
 to need-setup
   if not is-list? round-results [ error "Press setup first." ]
 end
 
+; The setup button: makes the neighborhood and a fresh game (prepare), picks display settings that suit its size, and
+; draws it.
 to setup
   prepare
   set-display-defaults
@@ -2013,11 +2070,13 @@ to place-households
   ]
 end
 
-; Strategies: strategy-list when it is not empty ("ATFT ALLD ...", repeated to N), otherwise strategy for
-; everyone except the first round (invader-share x N) households, which play invader (households are placed at
-; random, so these are scattered). A version of ATFT is a name like any other; "ATFT" is the plain one. In the evolving
-; start with an ATFT share, atft-version says which version those households play. With rivals-have-preferences? on,
-; every household of another strategy carries P with probability 1/2 and, if it calls arbiters, A with probability 1/2.
+; Strategies: with evolve? on and start-mix "ATFT share, the rest even", the start described in the procedure, whatever
+; strategy-list, strategy and invader say. Otherwise strategy-list when it is not empty ("ATFT ALLD ...", repeated to
+; N), or strategy for everyone except the first round (invader-share x N) households, which play invader (households
+; are placed at random, so these are scattered). A version of ATFT is a name like any other; "ATFT" is the plain one.
+; In the evolving start with an ATFT share, atft-version says which version those households play. With
+; rivals-have-preferences? on, every household of another strategy carries P with probability 1/2 and, if it calls
+; arbiters, A with probability 1/2.
 to read-strategies
   let names split-words strategy-list
   let n-inv round (invader-share * n-hh)
@@ -2046,6 +2105,7 @@ to-report starting-traits [ i name ]
   report list (item i coins-p) (calls-arbiters? name and item i coins-a)
 end
 
+; The words of the string s, which are separated by spaces or commas, as a list.
 to-report split-words [ s ]
   let out []
   let w ""
@@ -2081,6 +2141,8 @@ to build-neighborhoods
   ]
 end
 
+; Starts every sum over games at 0, with the records of evolution, traits and bonds, and notes the accuracies of each
+; strategy's households. It changes neither the strategies nor the arbiters' scores.
 to reset-stats
   set games 0
   set exp-rounds 0
@@ -2146,6 +2208,8 @@ to start-game
   set game-over? false
 end
 
+; Adds the game that has just ended to the sums over games. For each household those are its total (pay and fee) and
+; its fees; runs of rounds without mutual cooperation that are still open are counted as cut off.
 to record-game
   if trace? [ tr-game-end ]
   if traits-on? [ count-game-traits ]
@@ -2170,10 +2234,12 @@ to play-game-quietly
   record-game
 end
 
-; play many: games-to-play games from seed, without drawing, for the means.
+; play many: games-to-play games from seed, without drawing, for the means. The arbiters' scores start over with it, so
+; the same settings and seed give the same run whatever was played before.
 to play-many
   need-setup
   random-seed seed
+  table:clear arb-rep
   if evolve? [ read-strategies ]
   reset-stats
   repeat games-to-play [
@@ -2189,6 +2255,7 @@ end
 ; with the same traits). games-to-play is the most games it plays.
 to play-until-one
   random-seed seed
+  table:clear arb-rep
   read-strategies
   reset-stats
   while [ games < games-to-play and length remove-duplicates household-types > 1 ] [
@@ -2206,14 +2273,17 @@ to-report type-of [ x ]
   report 4 * position (item x strats) all-strategies + b2n (item x keeps) + 2 * b2n (item x learns)
 end
 
+; The type of every household, in index order (see type-of).
 to-report household-types
   report map [ x -> type-of x ] (range n-hh)
 end
 
+; All type numbers: 4 for each of the 9 strategies, 36 in all.
 to-report type-numbers
   report range (4 * length all-strategies)
 end
 
+; The name of type k, such as "ALLD+P" or "PAT-4-T".
 to-report type-label [ k ]
   report type-name (item (floor (k / 4)) all-strategies) (k mod 2 = 1) (k mod 4 >= 2)
 end
@@ -2246,6 +2316,7 @@ end
 
 ; ---- the trait trace (observation only: no random number, nothing read back by play) ----
 
+; Starts the counts for each type, of its kept partners, and of its ended bonds at 0.
 to reset-trait-trace
   let z n-values (4 * length all-strategies) [ 0 ]
   set tt-rounds z
@@ -2318,6 +2389,8 @@ to-report trait-trace
     filter [ k -> item k tt-rounds > 0 ] type-numbers
 end
 
+; The counts of ended bonds at place k (2 * type, plus 1 for an ATFT partner): [ bonds their-rounds
+; ended-with-the-game left-at-a-meant-defection left-at-an-error ].
 to-report bond-row [ k ]
   report (list (item k tt-bonds) (item k tt-bond-rounds) (item k tt-end-game) (item k tt-end-meant) (item k tt-end-error))
 end
@@ -2369,6 +2442,7 @@ to evo-reset
   foreach hh [ h -> ask h [ set gen-pay 0 ] ]
 end
 
+; The number of households now playing each strategy, in all-strategies order.
 to-report evo-strategy-counts
   report map [ s -> length filter [ x -> x = s ] strats ] all-strategies
 end
@@ -2381,6 +2455,9 @@ to evolve-after-game
   if gen-games >= games-per-generation [ evolve-step ]
 end
 
+; The end of a generation. Every household revises at once, from the strategies and the payoffs per round of the
+; generation just played (see evo-revise); then the new strategies and traits are set, the generation is recorded, and
+; the counts of the next one start at 0.
 to evolve-step
   let fit map [ h -> ifelse-value (gen-rounds > 0) [ [ gen-pay ] of h / gen-rounds ] [ 0 ] ] hh
   let old strats
@@ -2425,21 +2502,25 @@ end
 
 ; ---- evolving populations: reporters (BehaviorSpace metrics) ----
 
-; Generations completed, and ATFT's share now.
+; Generations completed.
 to-report evo-generation
   report length evo-counts - 1
 end
 
+; The share of households that play ATFT, any version, after the last completed generation (before the first, at the
+; start).
 to-report evo-atft-share
   report (item 0 last evo-counts) / n-hh
 end
 
+; The strategies still present, with their households, as text: "ATFT 12, ALLD 3".
 to-report evo-present-text
   let n last evo-counts
   let present filter [ i -> item i n > 0 ] (range length n)
   report reduce [ [a b] -> (word a ", " b) ] (map [ i -> (word item i all-strategies " " item i n) ] present)
 end
 
+; The same text with all 9 strategies, those without a household included. For the command center.
 to-report evo-count-text
   report reduce [ [a b] -> (word a ", " b) ] (map [ [s k] -> (word s " " k) ] all-strategies last evo-counts)
 end
@@ -2476,11 +2557,12 @@ to-report evo-assortment-to [ g1 ]
   report (sum map [ sd -> item 1 sd * side-r sd ] sds) / (sum map [ sd -> item 1 sd ] sds)
 end
 
+; The assortment r over all generations of the run (see evo-assortment-to).
 to-report evo-assortment
   report evo-assortment-to 0
 end
 
-; r of the whole run when strategies stay fixed (the snapshot experiments); "n/a" without ATFT on some but not all sides.
+; r of the whole run, for strategies that stay fixed; "n/a" without ATFT on some but not all sides.
 to-report atft-assortment
   if side-a = 0 or side-a = side-n [ report "n/a" ]
   report side-r (list side-n side-a side-aa)
@@ -2517,11 +2599,12 @@ end
 ;   93-98, per caller strategy and accused strategy: 93 calls  94 the accused fell  95 the caller fell  96 right findings
 ;   97 the arbiter is an ongoing partner of the accused  98 the arbiter was the nearest candidate
 ;   50 bonds ended  51 their rounds  70 + why: a bond's end by the reason of the pick that ended it (71 no loyalty,
-;   73 roll failed, 74 out of range, 75 focal's view bad, 76 partner's view bad, 77 both, 78 one candidate); 79 the game
-;   ended
+;   72 the household had left its partner, 73 roll failed, 74 out of range, 75 focal's view bad, 76 partner's view bad,
+;   77 both, 78 one candidate); 79 the game ended
 ;   60 calls in bonds (both sides)  61 of them the accused fell  62 the caller fell  63 wrong findings
 ;   64 bonds with a call  65 bonds of one round
 
+; Empties the trace: its counts, the open bonds, the last trades and picks, and the list of generations.
 to tr-reset
   ifelse is-number? tr [ set tr table:make ] [ table:clear tr ]
   ifelse is-number? tr-bonds [ set tr-bonds table:make ] [ table:clear tr-bonds ]
@@ -2532,11 +2615,14 @@ to tr-reset
   set tr-gen []
 end
 
+; Adds v to field f of the trace for a focal strategy and a partner strategy, given by their places in all-strategies
+; (9: any).
 to tr-add [ f si sj v ]
   let k f * 100 + si * 10 + sj
   table:put tr k (table:get-or-default tr k 0) + v
 end
 
+; The place of household x's strategy in all-strategies.
 to-report tr-si [ x ]
   report position (item x strats) all-strategies
 end
@@ -2553,11 +2639,15 @@ to-report tr-stick-why [ x y roll c ]
   report 3
 end
 
+; Opens x's bond with y in the trace, unless it is open: it notes the rounds played so far, and starts its calls,
+; verdicts and wrong findings at 0 (see tr-bonds).
 to tr-open [ x y ]
   let k x * 10000 + y
   if not table:has-key? tr-bonds k [ table:put tr-bonds k (list round-no 0 0 0 0) ]
 end
 
+; Ends x's open bond with y: adds it to the fields of ended bonds (50, 51 and 60 to 65) and to the field code, which
+; says why it ended.
 to tr-close [ x y code ]
   let k x * 10000 + y
   let bd table:get tr-bonds k
@@ -2598,12 +2688,12 @@ to tr-round
 end
 
 ; One trade between a and b (a < b): both sides' counts, its calls in the open bonds, and its standing losses.
-to tr-trade [ a b ev r ]
+to tr-trade [ a b r ]
   let sa tr-si a
   let sb tr-si b
   let lastm table:get-or-default tr-last (a * 10000 + b) []
-  tr-side a b sa sb 0 ev r lastm
-  tr-side b a sb sa 1 ev r lastm
+  tr-side a b sa sb 0 r lastm
+  tr-side b a sb sa 1 r lastm
   foreach (list (list a b) (list b a)) [ pr ->
     let k (item 0 pr) * 10000 + item 1 pr
     if table:has-key? tr-bonds k [
@@ -2653,7 +2743,7 @@ to tr-call [ x y z fell? right? ]
 end
 
 ; One side of a trade: side 0 is a (the first of the pair), side 1 is b. x is the focal, y its partner.
-to tr-side [ x y si sj side ev r lastm ]
+to tr-side [ x y si sj side r lastm ]
   let o side          ; this side's items in the result
   let p 1 - side      ; the partner's
   tr-add 1 si sj 1
@@ -2663,8 +2753,8 @@ to tr-side [ x y si sj side ev r lastm ]
   let accused? item (8 + p) r
   let my-call-accused-fell? item (18 + o) r    ; my call: did the partner fall?
   let their-call-accused-fell? item (18 + p) r ; the partner's call: did I fall?
-  let my-call-right? item (4 + o) ev
-  let their-call-right? item (4 + p) ev
+  let my-call-right? item (28 + o) r           ; the verdict as it was given, by the arbiter's own accuracy
+  let their-call-right? item (28 + p) r
   if called? [
     tr-add 5 si sj 1
     ifelse my-call-accused-fell? [ tr-add 6 si sj 1 ] [ tr-add 7 si sj 1 ]
@@ -2740,15 +2830,20 @@ to tr-generation [ old fit ]
   set tr-gen lput (list fits sw) tr-gen
 end
 
+; The mean payoff per round (the list fit) of the households that played s in the generation just ended (the list
+; old), or -1 when nobody did.
 to-report tr-mean-fit [ s old fit ]
   let idx filter [ i -> item i old = s ] (range n-hh)
   report ifelse-value (empty? idx) [ -1 ] [ mean map [ i -> item i fit ] idx ]
 end
 
+; The counts of the trace, [ [ key count ] ... ] in the order of their keys (the fields are listed above).
 to-report trace-table
   report map [ k -> list k table:get tr k ] sort table:keys tr
 end
 
+; With evolve? on, one item for each generation: [ fitness-by-strategy switches ]. A switch is [ from to households ],
+; the strategies given by their places in all-strategies.
 to-report trace-gens
   report tr-gen
 end
@@ -2796,11 +2891,14 @@ to step-phase
   if anim-phase = 0 [ tick ]
 end
 
+; The phase of a drawn round that follows phase ph, 0 after the last. A round without a dispute drawn in full goes
+; from arriving (2) straight to fading (5).
 to-report next-phase [ ph ]
   if ph = 2 and empty? anim-calls [ report 5 ]
   report ifelse-value (ph >= 5) [ 0 ] [ ph + 1 ]
 end
 
+; Shows the remaining phases of a round that step phase has begun, and completes its tick.
 to finish-pending
   while [ anim-phase > 0 ] [
     with-local-randomness [ run-phase anim-phase ]
@@ -2863,6 +2961,7 @@ to select-loop
   display
 end
 
+; The clear selection button: no household is selected, and the view shows it.
 to clear-selection
   need-setup
   set selected -1
@@ -2922,14 +3021,19 @@ end
 
 ; ---- statistics ----
 
+; Household i's mean total per game, trades and arbiter fees together, since the last reset-stats; 0 before a game has
+; ended.
 to-report mean-total [ i ]
   report ifelse-value (games > 0) [ ([ tot-sum ] of item i hh) / games ] [ 0 ]
 end
 
+; The part of that mean that household i earned as an arbiter.
 to-report mean-fee [ i ]
   report ifelse-value (games > 0) [ ([ fee-sum ] of item i hh) / games ] [ 0 ]
 end
 
+; The standard error of a mean over games from the sum s of its values and the sum s2 of their squares; 0 with fewer
+; than 2 games. For the command center.
 to-report se-of [ s s2 ]
   if games < 2 [ report 0 ]
   report sqrt (max (list 0 ((s2 / games - (s / games) ^ 2) * games / (games - 1))) / games)
@@ -2943,6 +3047,8 @@ to-report share-good
   report mean map [ i -> standing-share i ] (range n-hh)
 end
 
+; The share of household i's observers who see it in good standing (see share-good). With global standing it is 1 or
+; 0; a household without observers counts as 1.
 to-report standing-share [ i ]
   let h item i hh
   if scope-global? [ report ifelse-value ([ my-standing ] of h = "good") [ 1 ] [ 0 ] ]
@@ -2953,10 +3059,12 @@ to-report standing-share [ i ]
   report ifelse-value ([ known-n ] of h = 0) [ 1 ] [ ([ known-n ] of h - [ bad-n ] of h) / [ known-n ] of h ]
 end
 
+; The share of the last round's moves that were tits; 0 when nobody traded.
 to-report tit-share
   report ifelse-value (n-moves > 0) [ n-coops / n-moves ] [ 0 ]
 end
 
+; The mean, over households, of what each has earned so far in this game, arbiter fees included.
 to-report mean-payoff
   report mean map [ h -> [ pay + fee ] of h ] hh
 end
@@ -2968,39 +3076,47 @@ to-report run-mean-payoff
   report mean map [ i -> mean-total i ] (range n-hh)
 end
 
+; Arbiter fees per household per game, since the last reset-stats.
 to-report run-mean-fee
   report mean map [ i -> mean-fee i ] (range n-hh)
 end
 
-; The mean over rounds of share-good, and the share of moves that cooperated.
+; The mean over rounds of share-good.
 to-report run-share-good
   report ifelse-value (exp-rounds > 0) [ exp-good-sum / exp-rounds ] [ 0 ]
 end
 
+; The share of all moves since the last reset-stats that were tits.
 to-report run-tit-share
   report ifelse-value (exp-moves > 0) [ exp-coops / exp-moves ] [ 0 ]
 end
 
+; The sum x per round played since the last reset-stats; 0 before the first round.
 to-report per-round [ x ]
   report ifelse-value (exp-rounds > 0) [ x / exp-rounds ] [ 0 ]
 end
 
+; Calls that were judged, per round.
 to-report disputes-per-round
   report per-round exp-disputes
 end
 
+; Verdicts against the caller, per round.
 to-report against-caller-per-round
   report per-round exp-against-caller
 end
 
+; Verdicts against the accused, per round.
 to-report against-accused-per-round
   report per-round exp-against-accused
 end
 
+; Wrong verdicts, per round.
 to-report arb-errors-per-round
   report per-round exp-arb-errors
 end
 
+; Calls that found no free arbiter, per round (only with one-dispute-per-arbiter? on).
 to-report lapsed-per-round
   report per-round exp-lapsed
 end
@@ -3011,6 +3127,7 @@ to-report fee-by-accused-per-round
   report per-round exp-fee-accused
 end
 
+; Verdicts whose fee the caller paid, per round.
 to-report fee-by-caller-per-round
   report per-round exp-fee-caller
 end
@@ -3069,15 +3186,20 @@ to-report recovery-length
   report ifelse-value (exp-rec-n > 0) [ exp-rec-sum / exp-rec-n ] [ 0 ]
 end
 
+; The share of all runs of rounds without mutual cooperation that were still open when their game ended (see
+; recovery-length).
 to-report recovery-censored
   report ifelse-value (exp-rec-n + exp-rec-cens > 0) [ exp-rec-cens / (exp-rec-n + exp-rec-cens) ] [ 0 ]
 end
 
 ; ---- within-run standard errors (delete-one-batch jackknife over the games of play many) ----
-; play many cuts its games into 20 batches (fewer when there are fewer games) and keeps the running sums after each.
-; Leaving one batch out at a time gives 20 values of a measure; their spread estimates the measure's standard error
-; over games. This works the same for ratios (per round), means of households, and the Gini coefficient. Only reads.
+; play many cuts its games into at most 20 batches of one size (the last may be smaller) and keeps the running sums after
+; each. Leaving one batch out at a time gives one value of a measure for each batch; their spread estimates the
+; measure's standard error over games. This works the same for ratios (per round), means of households, and the Gini
+; coefficient. Only reads.
 
+; Called after each game of play many: at the end of a batch it adds the running sums to exp-snaps, in the order
+; measure-of reads them.
 to exp-snapshot
   let batch max list 1 ceiling (games-to-play / 20)
   if games mod batch = 0 or games = games-to-play [
@@ -3106,6 +3228,7 @@ to-report se-run [ what ]
   report sqrt ((b - 1) / b * sum map [ t -> (t - m) ^ 2 ] thetas)
 end
 
+; The names of the measures that se-run knows beside the strategies' names.
 to-report se-measures
   report [ "payoff" "share-good" "tit-share" "disputes" "lapsed" "gini" "conflict-share" "recovery-length" ]
 end
@@ -3117,7 +3240,7 @@ to-report strategy-idx [ s ]
   report filter [ i -> item i strats = s ] (range n-hh)
 end
 
-; Element by element a - b, the last item (the households' totals) included.
+; Element by element a - b, the list of the households' totals (item 7) included.
 to-report snap-minus [ a b ]
   report (map [ [x y] -> ifelse-value (is-list? x) [ (map [ [p q] -> p - q ] x y) ] [ x - y ] ] a b)
 end
@@ -3147,15 +3270,19 @@ end
 
 ; ---- the inspector (the selected household) ----
 
+; True when no household is selected.
 to-report nobody-selected?
   report selected < 0 or n-hh = 0
 end
 
+; The monitor "selected": the household's number, and its strategy with its traits.
 to-report sel-id
   if nobody-selected? [ report "none -- press select" ]
   report (word "H" (selected + 1) ", " version-name selected)
 end
 
+; The monitor "its standing": good or bad with global standing; otherwise how many of the households with a record of
+; it see it as good, and how many as bad.
 to-report sel-standing
   if nobody-selected? [ report "" ]
   let h item selected hh
@@ -3163,6 +3290,7 @@ to-report sel-standing
   report (word ([ known-n - bad-n ] of h) " see it good, " ([ bad-n ] of h) " bad")
 end
 
+; The monitor "its total payoff": what it has earned so far in this game, arbiter fees included.
 to-report sel-pay
   if nobody-selected? [ report "" ]
   report precision ([ pay + fee ] of item selected hh) 2
@@ -3210,8 +3338,9 @@ end
 ; The view only replays the round that play-round decided. Everything here runs inside with-local-randomness
 ; or draws no random number, and changes no variable of the game, so a seeded run gives the same numbers with
 ; the animation on or off and with every display setting.
-; Channels: hue says what moves (cyan a tit, orange a tat, pink a dispute and its triad); lightness says
-; standing (ivory good, deep blue bad); shape says role (house, walker, claim, ring, flag, arrow, check).
+; Channels: hue says what moves (cyan a tit, orange a tat) and which dispute is which (each drawn dispute and its triad
+; has one of the four hues of triad-hues); lightness says standing (ivory good, deep blue bad); shape says role
+; (house, walker, claim, ring, flag, arrow, check).
 
 to-report mix [ c1 c2 f ]   ; f = 1 gives c1
   report (map [ [a b] -> round (a * f + b * (1 - f)) ] c1 c2)
@@ -3222,6 +3351,7 @@ to-report opacity-of [ c ]
   report ifelse-value (length c = 4) [ item 3 c / 255 ] [ 1 ]
 end
 
+; The color c with the opacity a, from 0 (clear) to 255 (solid).
 to-report with-alpha [ c a ]
   report lput (round a) (sublist c 0 3)
 end
@@ -3325,6 +3455,8 @@ to clear-round-view
   ]
 end
 
+; The size of a walker that carries a tit or a tat: it follows the size of the houses, down to a least size that can
+; still be seen.
 to-report walker-size
   report max (list 0.9 (0.6 * hsize))
 end
@@ -3334,15 +3466,19 @@ to-report carrier-size
   report max (list 0.9 (0.45 * hsize))
 end
 
-; The arbiter's ring, close and thin.
+; The size of the arbiter's ring, which lies close around the house.
 to-report ring-size
   report 1.35 * hsize
 end
 
+; The size of a flag, an arrow, a check and the struck ring: it follows the size of the houses, as walker-size does.
 to-report mark-size
   report max (list 1.4 (0.6 * hsize))
 end
 
+; The shape of a walker that carries m ("C", "D" or "claim"): a person with a gift box, an empty box or a claim beside
+; large houses, a dot, a diamond or a square beside small ones. With show-mistakes? on, slip gives a tat sent by
+; mistake a shape of its own.
 to-report walker-shape [ m slip ]
   if m = "claim" [ report ifelse-value (hsize >= 2.5) [ "ping-claim" ] [ "claim-square" ] ]
   if hsize >= 2.5 [ report ifelse-value (m = "C") [ "ping-gift" ] [ ifelse-value (slip and show-mistakes?) [ "ping-slip" ] [ "ping-empty" ] ] ]
@@ -3369,6 +3505,8 @@ to place-at [ tt ]
   setxy (max (list min-pxcor (min (list max-pxcor px)))) (max (list min-pycor (min (list max-pycor py))))
 end
 
+; Creates a walker at household a, on its way to household b, that carries m: "C" (a tit), "D" (a tat) or "claim".
+; slip: the tat was a mistake.
 to make-walker [ a b m slip ]
   create-walkers 1 [
     set from-h item a hh
@@ -3389,6 +3527,8 @@ to make-claim [ a b h ]
   ask max-one-of walkers [ who ] [ set color h ]
 end
 
+; Creates a mark of shape shp and color col at household i, moved by off-x to the side and by up above it, both in
+; house sizes, and kept inside the map. The shape "label" is only the text txt, which drifts upward.
 to make-mark [ i shp col off-x up txt ]
   create-marks 1 [
     set kind shp
@@ -3420,6 +3560,7 @@ to-report tri-points [ cl ]
   report ifelse-value (item 2 cl >= 0) [ sublist cl 0 3 ] [ sublist cl 0 2 ]
 end
 
+; The lines of a call's triangle, each as a pair of households; a single line when the arbiter is not a household.
 to-report tri-segs [ cl ]
   let p tri-points cl
   if length p = 2 [ report (list p) ]
@@ -3451,6 +3592,7 @@ to-report tri-conflict? [ c1 c2 ]
   report false
 end
 
+; How many items of the list xs equal x.
 to-report count-in [ x xs ]
   report length filter [ y -> y = x ] xs
 end
@@ -3476,12 +3618,13 @@ to-report triad-letter [ k ]
   report (word item (k mod 26) "ABCDEFGHIJKLMNOPQRSTUVWXYZ" ifelse-value (k >= 26) [ floor (k / 26) + 1 ] [ "" ])
 end
 
-; The hue and the letter of a call drawn this round (pink and "" for a call not drawn).
+; The hue of a call drawn this round (pink for a call not drawn).
 to-report triad-hue [ cl ]
   let t filter [ x -> item 0 x = cl ] anim-triads
   report ifelse-value (empty? t) [ pal-tri ] [ item 1 first t ]
 end
 
+; The letter of a call drawn this round, or "" when it has none.
 to-report triad-tag [ cl ]
   let t filter [ x -> item 0 x = cl ] anim-triads
   report ifelse-value (empty? t) [ "" ] [ item 2 first t ]
@@ -3495,6 +3638,7 @@ to-report in-triangle? [ xs ys ]
   report (s1 and s2 and s3) or (not s1 and not s2 and not s3)
 end
 
+; Patch procedure: is this patch's center to the left of the line from (ax, ay) to (bx, by)?
 to-report left-of? [ ax ay bx by ]
   report (pycor - ay) * (bx - ax) > (by - ay) * (pxcor - ax)
 end
@@ -3571,6 +3715,8 @@ to prepare-animation
   set anim-wait pace / frames
 end
 
+; Replays the round just decided: chooses what to draw, prints the round's disputes, and shows the phases one after
+; another.
 to animate-round
   with-local-randomness [
     prepare-animation
@@ -3583,12 +3729,14 @@ to animate-round
   ]
 end
 
+; One frame of the animation: lets the user select a household, draws, and waits.
 to frame
   check-mouse
   display
   wait anim-wait
 end
 
+; Shows one phase of the round: 1 send, 2 arrive, 3 call, 4 verdict, 5 fade (each is described at its procedure).
 to run-phase [ ph ]
   if ph = 1 [ phase-send ]
   if ph = 2 [ phase-arrive ]
@@ -3611,7 +3759,7 @@ to phase-send
 end
 
 ; 2. arrive: accepted walkers go in and a thin white line flashes; a disputed tat waits at the caller's door,
-; the caller raises a flag and the pair's line turns thick and pink.
+; and the pair's line turns thick, in the triad's hue.
 to phase-arrive
   let disputed sentence (map [ cl -> (list (item 0 cl) (item 1 cl)) ] anim-calls) anim-lapsed
   ask walkers [
@@ -3754,7 +3902,7 @@ to phase-verdict
   ]
 end
 
-; 5. fade: the lines, rings and marks fade; a house in bad standing stays blue.
+; 5. fade: the lines, rings, marks and fills of the disputes fade; a house in bad standing stays blue.
 to phase-fade
   ask trades with [ lbase = pal-accept ] [ die ]
   refresh-view
