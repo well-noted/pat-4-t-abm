@@ -10,6 +10,12 @@ Version v1.0.0 | GPL v3 or later | Author: Thomas Tuoti
 
 <sup>*A quarrel that a partnership survives. The household in the white ring gets an empty box from its partner and asks a household ringed in lime, one that judges well. The verdict is right, the partner falls into bad standing (its house turns gray), and the partner makes amends in the next round. Nine households, all PAT-4-T, `seed` 44. Rendered by Logos modeling software.*</sup>
 
+## Video
+
+[![A village of nine houses. One was cheated, one is in bad standing, and a third judged between them; a play button invites a click.](info/video.png)](https://youtu.be/sHHAu5a_i8I)
+
+<sup>*Two arbitrations from start to finish, one judged rightly and one wrongly, and then the same village with and without the preferences. 72 seconds, on YouTube.*</sup>
+
 ## What it is
 
 Two neighbors who help each other both gain, as long as each can count on the other. Tit for tat keeps such a pair going: help those who help you, and refuse those who don't. It breaks down when favors go wrong by accident; one neighbor believes it helped, the other got nothing, and each now has a reason to refuse the next favor.
